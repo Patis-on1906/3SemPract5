@@ -1,0 +1,53 @@
+﻿<Window x:Class="pract5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pract5"
+        mc:Ignorable="d"
+        Title="Работа с XML (Окружности)" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Поля для ввода данных о круге -->
+        <StackPanel Orientation="Horizontal" Margin="0, 0, 0, 10">
+            <Label Content="Center X:" VerticalAlignment="Center"/>
+            <TextBox x:Name="CenterXBox" Width="80" Margin="5,0,10,0"/>
+            
+            <Label Content="Center Y:" VerticalAlignment="Center"/>
+            <TextBox x:Name="CenterYBox" Width="80" Margin="5,0,10,0"/>
+            
+            <Label Content="Radius:" VerticalAlignment="Center"/>
+            <TextBox x:Name="RadiusBox" Width="80" Margin="5,0,10,0"/>
+        </StackPanel>
+        
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0, 0, 0, 10">
+            <Button x:Name="LoadButton" Content="Загрузить" Width="100" Margin="0,0,10,0" Click="LoadButton_Click"/>
+            <Button x:Name="AddButton" Content="Добавить" Width="100" Margin="0,0,10,0" Click="AddButton_Click"/>
+            <Button x:Name="EditButton" Content="Редактировать" Width="100" Margin="0,0,10,0" Click="EditButton_Click"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Width="100" Margin="0,0,10,0" Click="DeleteButton_Click"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Width="100" Margin="0,0,10,0" Click="SaveButton_Click"/>
+            <Button x:Name="SearchButton" Content="Поиск" Width="100" Margin="0,0,10,0" Click="SearchButton_Click"/>
+            <Button x:Name="ResetSearchButton" Content="Сбросить поиск" Width="100" Click="ResetSearchButton_Click"/>
+        </StackPanel>
+        
+        <!-- Таблица с окружностями -->
+        <ListView x:Name="CirclesListView" Grid.Row="2" Margin="0,0,0,10">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Center X" DisplayMemberBinding="{Binding CenterX}" Width="100"/>
+                    <GridViewColumn Header="Center Y" DisplayMemberBinding="{Binding CenterY}" Width="100"/>
+                    <GridViewColumn Header="Radius" DisplayMemberBinding="{Binding Radius}" Width="100"/>
+                    <GridViewColumn Header="Perimeter" DisplayMemberBinding="{Binding Perimeter}" Width="120"/>
+                    <GridViewColumn Header="Area" DisplayMemberBinding="{Binding Area}" Width="120"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+    </Grid>
+</Window>

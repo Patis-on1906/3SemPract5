@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Circles>
+    <Circle>
+        <CenterX>0</CenterX>
+        <CenterY>0</CenterY>
+        <Radius>5</Radius>
+    </Circle>
+    <Circle>
+        <CenterX>2.3</CenterX>
+        <CenterY>1.2</CenterY>
+        <Radius>3.5</Radius>
+    </Circle>
+</Circles>
